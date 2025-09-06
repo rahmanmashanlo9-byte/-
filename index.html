@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Приватный сайт с видео</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+    input[type="password"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      font-size: 16px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .hidden {
+      display: none;
+    }
+    .video-block {
+      margin-bottom: 50px;
+    }
+    video {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 10px;
+      background: #000;
+      margin-top: 10px;
+    }
+    .download-button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 12px 24px;
+      background-color: #28a745;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+    .download-button:hover {
+      background-color: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+
+<div id="login-section">
+  <h1>Введите пароль для доступа:</h1>
+  <input type="password" id="password-input" placeholder="Пароль">
+  <button onclick="checkPassword()">Войти</button>
+  <p id="error-message" style="color: red;"></p>
+</div>
+
+<div id="content-section" class="hidden">
+  <h1>Видео для просмотра и скачивания</h1>
+
+  <div class="video-block">
+    <video controls>
+      <source src="Альфия 1.mp4" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video><br>
+    <a href="Альфия 1.mp4" download="Альфия 1.mp4" class="download-button">📥 Скачать видео 1</a>
+  </div>
+
+  <div class="video-block">
+    <video controls>
+      <source src="Альфия 2.mp4" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video><br>
+    <a href="Альфия 2.mp4" download="Альфия 2.mp4" class="download-button">📥 Скачать видео 2</a>
+  </div>
+
+  <div class="video-block">
+    <video controls>
+      <source src="Альфия 3.mp4" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video><br>
+    <a href="Альфия 3.mp4" download="Альфия 3.mp4" class="download-button">📥 Скачать видео 3</a>
+  </div>
+
+  <div class="video-block">
+    <video controls>
+      <source src="Альфия 4.mp4" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video><br>
+    <a href="Альфия 4.mp4" download="Альфия 4.mp4" class="download-button">📥 Скачать видео 4</a>
+  </div>
+
+  <h1>Скачать архив с фото</h1>
+  <a href="photos.zip" download="photos.zip" class="download-button">📦 Скачать архив с фото</a>
+</div>
+
+<script>
+  const correctPassword = "123"; // Поставь свой пароль
+
+  function checkPassword() {
+    const input = document.getElementById("password-input").value;
+    const error = document.getElementById("error-message");
+    
+    if (input === correctPassword) {
+      document.getElementById("login-section").classList.add("hidden");
+      document.getElementById("content-section").classList.remove("hidden");
+    } else {
+      error.textContent = "Неверный пароль. Попробуйте ещё раз.";
+    }
+  }
+</script>
+
+</body>
+</html>
